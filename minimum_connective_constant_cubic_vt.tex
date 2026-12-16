@@ -1,0 +1,1201 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\dd}{\delta}
+\title{The minimum connective constant of an infinite cubic
+vertex-transitive graph}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\pdfinfo{/Title (The minimum connective constant of an infinite cubic vertex-transitive graph) /Author (Yitzchak Shmalo)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every infinite connected simple cubic vertex-transitive
+graph has
+connective constant at least the golden mean. The doubly infinite
+ladder is the unique minimizer. Every other graph in the class
+has connective constant greater than $184/113$. A choice of invariant
+conductances controls the probabilities that a weighted spanning tree
+contains a specified path. At girth at least six a voltage test
+on a ball of radius two makes it possible to choose the conductances
+within a factor of two of one another. A calculation on one triangle
+then bounds a sum of sixteenth powers of path probabilities.
+At smaller girth a uniform estimate treats edge-transitive graphs.
+For cycle expansions we lift paths through the cycles, weighting
+each turn by the sum of its two arc weights.
+The estimate for expansions of degree-four and degree-five
+graphs allows arbitrary cyclic orders at the vertices.
+\end{abstract}
+
+\section{The result}
+Let $G$ be an infinite connected simple cubic vertex-transitive graph.
+Fix a root $o$. The girth is the length of a shortest cycle, or
+infinity for a tree. Let $c_m$ count the self-avoiding walks from $o$ of length $m$,
+that is, the walks of $m$ edges visiting no vertex twice. Transitivity gives $c_{m+n}\le c_m c_n$,
+so the connective constant is
+$\mu(G)=\lim_m c_m^{1/m}=\inf_{m\ge1}c_m^{1/m}$. Indeed, writing
+$m=kn+r$ with $0\le r<n$ gives $c_m\le c_n^k\max_{j<n}c_j$.
+There is at least one walk of every length, by shortest paths
+to vertices arbitrarily far from $o$. Write
+$\phi=(1+\sqrt5)/2$ and set
+\[
+ M=184/113,\qquad \Lambda=M(5000/4999)^{1/15}.
+\]
+Since $M^2-M-1=295/12769>0$, we have $\Lambda>M>\phi$.
+The series $\sum_{m\ge0}c_m z^m$ has
+radius of convergence $1/\mu(G)$. We prove the following.
+
+\begin{theorem}\label{thm:main}
+Every such $G$ satisfies $\mu(G)\ge\phi$. Equality holds if and only
+if $G$ is the doubly infinite ladder. For every other $G$,
+$\mu(G)\ge\Lambda>184/113$.
+\end{theorem}
+
+In words, among these graphs the number of self-avoiding walks grows
+exponentially at the slowest rate on the ladder, and on every other
+graph the growth rate exceeds the golden mean by a fixed amount.
+This answers Grimmett and Li's Question 1.1 in \cite{cubic}
+and Question 3.4 in \cite{survey}. The ladder attains equality
+\cite{cubic}. The connective constant goes back to Hammersley and
+Morton \cite{hm}; see Madras and Slade \cite{ms} for background.
+For an infinite connected simple $\Delta$-regular vertex-transitive
+graph, Grimmett and Li prove $\mu\ge\sqrt{\Delta-1}$
+\cite[Theorem~1.1]{regular}, while $\mu\le\Delta-1$ always,
+and they give strict inequalities for quotient graphs and for added
+edges \cite{strict}. The hexagonal lattice, which is cubic and
+vertex-transitive, has $\mu=\sqrt{2+\sqrt2}$ by the theorem of
+Duminil-Copin and Smirnov \cite{dcs}. If a cubic graph is obtained
+from a loopless $4$-regular multigraph in which every nonempty finite
+subgraph has a vertex of degree at most two, by replacing each vertex
+with a square, and the result is quasi-transitive, then
+$\mu\ge\phi$ \cite{sqrep}. Georgakopoulos and Wendland prove the two-ended
+case \cite[Section 4.1]{twowe}. Grimmett treats a family of
+Grigorchuk graphs \cite{grig}. Grimmett and Li \cite{fisher} study the
+Fisher transformation, which replaces each vertex of a cubic graph by a
+triangle. Under iteration the connective constant converges to the
+golden mean. This is consistent with Theorem~\ref{thm:main}. By
+Lemma~\ref{lem:small} and Section~\ref{sec:completion}, a
+vertex-transitive cubic graph with triangles is the Fisher
+transformation of a triangle-free edge-transitive graph. The triangles
+of a Fisher transformation are exactly the inserted ones, so
+contracting them recovers the original graph. Hence a second iterate,
+which comes from a graph with triangles, is never vertex-transitive.
+Grant and Li \cite{grantli} study replacements of
+vertices by more general finite gadgets. The use of a short history of edges
+is related to loop-erasure bounds of Hara, Slade and Sokal \cite{hss}. Here we also vary the walk law.
+A fixed point makes each weighted edge resistance an affine
+function of its conductance at girth at least six.
+The last two edge labels then give six states.
+The conductance-weighted inner products after projection
+have a fixed sum over the two extensions from a state. The ratio bound
+on the conductances reduces their ordered profiles
+to a triangle. A voltage test extending both ends of a
+three-edge path restricts the split of the sum in four states.
+The outermost edges between the two extensions form a matching.
+On the entire triangle we take the sixteenth roots of the
+comparison vector to be quadratic polynomials.
+A common denominator
+allows the two exits of each state to be bounded together.
+A uniform estimate applies in the edge-transitive case.
+At smaller girths the other graphs are the ladder or graphs
+obtained by replacing vertices by short cycles. The sum of the
+outward Gram entries along a row controls the weighted count of
+the lifted paths.
+
+Section~\ref{sec:balance} chooses the invariant conductances.
+Section~\ref{sec:tree} turns a weighted spanning tree into an
+inequality for path probabilities and reduces the case of girth at
+least six to a transfer map on six states. Section~\ref{sec:cert}
+checks that transfer map on one triangle of conductance profiles.
+Section~\ref{sec:short} classifies the graphs of girth at most five,
+Section~\ref{sec:quotients} treats the cycle expansions among them,
+and Section~\ref{sec:completion} assembles the proof. The appendix
+gives the program that computes the coefficients used in
+Section~\ref{sec:cert}.
+
+\section{A choice of transition probabilities}\label{sec:balance}
+We start with the cubic graph $G$.
+Use positive conductances invariant under all graph automorphisms, with
+sum one at each vertex. Write the three incident values as
+$p_0,p_1,p_2$, using one coordinate for each occurrence of an
+undirected edge orbit. Coordinates in the same orbit must agree.
+An index carried along a path denotes an occurrence. When an orbit
+occurs more than once, align the two lists of occurrences across an edge
+by giving that edge the same index at its two ends. There is no
+requirement of a global edge colouring.
+
+Write $p(uv)$ for the conductance on an edge $uv$ and $E(G)$
+for the unoriented edge set. Let $P$ denote the symmetric
+transition matrix on $\ell^2$ with counting measure and $I$ the
+identity. Use $\langle\cdot,\cdot\rangle$ for the usual inner
+product and $\delta_v$ for the point mass at $v$.
+For a finitely supported real charge $f$ of total zero, set
+\[
+ \|f\|_*^2=\sup_{v}\{2\langle f,v\rangle-
+   \mathcal E(v)\},\qquad
+ \mathcal E(v)=\sum_{xy\in E(G)}p(xy)(v(x)-v(y))^2,
+\]
+where the supremum runs over finitely supported real functions and
+each unoriented edge is counted once. This is finite by writing $f$
+as a linear combination of point differences along finite paths and
+using Cauchy--Schwarz. On increasing finite supports the maxima
+are inverse Dirichlet quadratic forms, so their pointwise limit
+is a quadratic form. Testing a small positive multiple of $f$
+gives strict positivity for $f\ne0$. Denote its polarization by
+$\langle\cdot,\cdot\rangle_*$. Put $R(u,v)=\|\delta_u-\delta_v\|_*^2$
+and $q_i=p_i R(o,v_i)$, where $v_i$ is neighbour $i$ of $o$.
+Thus $R$ is wired resistance. It depends continuously on the positive
+conductances, by comparing the energies multiplicatively in the
+supremum and rescaling the trial functions.
+
+For $0<t<1$, write $H_t=(I-tP)^{-1}$ and $H_t^0=H_t(o,o)$.
+The matrix $P$ is a contraction by Cauchy--Schwarz and its unit
+column sums, so the inverse exists by the geometric series.
+Completing the square and using density of finite supports gives
+\[
+ \langle f,H_tf\rangle
+ =\sup_{v\ \text{finitely supported}}
+  \{2\langle f,v\rangle-\langle v,(I-tP)v\rangle\}.
+\]
+The quadratic form of $H_t$ on zero-sum charges tends to
+$\|\cdot\|_*^2$. Indeed $I-tP=t(I-P)+(1-t)I$ gives an upper
+bound $\|f\|_*^2/t$ in the variational formula, and testing any
+fixed finitely supported function gives the reverse limiting bound.
+By transitivity $H_t$ has constant diagonal. For any finite
+vertex set $W$, nonnegativity and the unit row sums of $(1-t)H_t$
+give
+\[
+ |W|(1-t)H_t^0
+ \le 1+\frac{1-t}{2t}\sum_{w\in W}R(o,w),
+\]
+since $2(H_t^0-H_t(o,w))\le R(o,w)/t$ by the quadratic bound.
+Taking $t$ to one first and then $|W|$ arbitrarily large gives
+$(1-t)H_t^0\to0$.
+Consequently
+\[
+ \sum_i q_i=\lim_{t\uparrow1} 2\sum_i p_i(H_t^0-H_t(o,v_i))
+ =\lim_{t\uparrow1}\frac2t(1-(1-t)H_t^0)=2.
+\]
+
+Put $L=I-P$, $f_i=\delta_{v_i}-\delta_o$ and $t_i=p_i(1-q_i)$.
+For any zero-sum charge $f$,
+$\langle f,L\dd_o\rangle_*=f(o)$ by the finite Dirichlet
+inverse on supports containing the star and the support of $f$.
+Since $\sum_i p_i f_i=-L\dd_o$, the Gram matrix of the three
+$p_i f_i$ has row sums $p_i$ and diagonal $p_i q_i$.
+Solving the three equations for its other entries gives
+\begin{equation}\label{eq:star}
+ p_i p_j\langle f_i,f_j\rangle_*=h_k:=(t_i+t_j-t_k)/2
+ \quad(\{i,j,k\}=\{0,1,2\}).
+\end{equation}
+
+The next lemma makes $q_i$ the same affine function of $p_i$ for
+each of the three edges at $o$. The identity above fixes
+$\sum_i q_i=2$, so only the slope of this function is free. At the
+slope $3/7$ the comparison of Section~\ref{sec:cert} uses the sum of
+the two projected inner products from each state, together with a
+bound on how that sum splits in four of the six states. The proof below also shows that at this slope
+the fixed point stays strictly inside the region where the
+conductances are within a factor of two of one another, and this ratio
+bound is what reduces the profiles to one triangle.
+
+\begin{lemma}\label{lem:balance}
+At girth at least six there are positive invariant conductances
+of sum one such that
+\[
+ q_i=q_i^*:=(11+9p_i)/21,\qquad \max_i p_i<2\min_i p_i.
+\]
+\end{lemma}
+\begin{proof}
+Let $K$ consist of probability triples with $p_i\le2p_j$ for all
+$i,j$. Each coordinate is at least $1/5$, since $1\le5\min_i p_i$.
+Project $p+q^*-q$ orthogonally onto $K$. The projection preserves
+equalities between coordinates of the same undirected orbit by
+symmetry and uniqueness. Thus this gives a continuous self-map of
+the nonempty compact convex subset with these orbit equalities.
+Brouwer's theorem gives a fixed point. Write $b=q^*-q$, of sum
+zero. For every direction $d$ with $p+\tau d\in K$ for all small
+$\tau>0$, the projection gives $b\cdot d\le0$ by differentiating
+squared distance at zero. This test uses the full set $K$, even
+when the direction breaks an orbit equality.
+
+Order the coordinates as $p_0\le p_1\le p_2$. Suppose $p_2=2p_0$.
+For $z=(3,4,0)$ and $f=\sum_i z_i p_i f_i$, equation
+\eqref{eq:star} gives
+\[
+ \|f\|_*^2=9p_0q_0+16p_1q_1+12(t_0+t_1-t_2)=:G_p(q).
+\]
+This affine function of $q$ has coefficient vector
+$a=(-3p_0,4p_1,12p_2)$. Let $\bar a$ be its mean, which is positive.
+With $\mathbf1=(1,1,1)$, the direction $d=\bar a\mathbf1-a$ has sum zero and points into
+$K$. Indeed $d_i-2d_j=-\bar a-a_i+2a_j<0$ at each active pair
+$p_i=2p_j$. The pair $(2,0)$ always occurs, and the only possible
+additional pairs are $(2,1)$ and $(1,0)$. Here $12p_2>8p_1$
+handles $(2,1)$. Consequently $a\cdot b\ge0$, or
+$G_p(q)\le G_p(q^*)$.
+
+The ordered boundary segment has parametrization
+\[
+ p=(9-r,13+3r,18-2r)/40,\qquad -1\le r\le1 .
+\]
+The ball of radius two about $o$ is an induced tree, since an
+identification of branches or an extra edge produces a cycle of
+length at most five. Take potential $v$ at the root and values
+$u_i$ at its neighbours, where
+\[
+ v=-(22+r)/10,\qquad u=(5-r,16+2r,r-23)/20.
+\]
+At a child of neighbour $i$ reached by an edge of label $j\ne i$
+put $p_j u_i$. Set all other values to zero. The energy is
+\[
+ E=\sum_i\big(p_i(v-u_i)^2+c'_i u_i^2\big),
+ \qquad c'_i=\sum_{j\ne i}p_j(1-p_j).
+\]
+Indeed each child contributes $p_j(1-p_j)^2+(1-p_j)p_j^2$
+times $u_i^2$. Substitution gives
+\begin{align*}
+ &13440000\left(2\sum_i z_i p_i(u_i-v)-E-G_p(q^*)\right)\\
+ &\hspace{1cm}=34075-24780r+112398r^2-28644r^3+903r^4\\
+ &\hspace{1cm}\ge9295+83754r^2+903r^4>0 .
+\end{align*}
+Thus the variational formula gives $G_p(q)>G_p(q^*)$, a
+contradiction. At an interior fixed point $d=b$ is feasible,
+so $b\cdot b\le0$. This proves the lemma.
+\end{proof}
+
+\section{A path inequality from spanning trees}\label{sec:tree}
+The conductances in this section are positive and invariant,
+with sum one at each vertex. For an oriented edge $uv$ put $e_{uv}=\delta_v-\delta_u$.
+For a finite path $\gamma$ let $D(\gamma)$ be the Gram determinant
+in $\langle\cdot,\cdot\rangle_*$ of its vectors
+$\sqrt{p(uv)}e_{uv}$.
+\begin{lemma}\label{lem:tree}
+For every $m\ge1$,
+\[
+  1\le\sum_{\gamma:\,|\gamma|=m}D(\gamma),
+\]
+where the sum is over self-avoiding walks from the root.
+\end{lemma}
+\begin{proof}
+Wire the exterior of a ball of radius greater than $m$ into a
+single sink. Delete loops and retain parallel edges. Form the
+matrix $B$ of the weighted edge columns above with the sink row
+deleted. Then $BB^{\mathsf T}$ is the Dirichlet Laplacian.
+Sample a spanning tree with probability proportional to the
+product of its conductances. By Cauchy--Binet the partition sum
+is $\det(BB^{\mathsf T})$ because a maximal minor vanishes for a cycle
+and the absolute unweighted tree minor is one by leaf deletion.
+For a fixed set of columns $F$, let $B_F$ denote its submatrix.
+Multiply the corresponding conductances by $1+s$.
+The ratio of new to old partition sums is
+\[
+ \det\big(I+s B_F^{\mathsf T}(BB^{\mathsf T})^{-1}B_F\big).
+\]
+The coefficient of $s^{|F|}$ is the probability that all of $F$
+occur. Thus this probability is the finite Dirichlet Gram
+determinant. The path from the root to the sink in the tree
+begins with one of the walks in the sum. Take the union bound
+and increase the radius. Each Gram entry converges by the
+variational formula and polarization. There are only finitely
+many summands for this fixed $m$.
+\end{proof}
+
+Gram--Schmidt writes $D(\gamma)$ as the product of squared lengths
+after projecting off all earlier vectors. Retaining only a subset
+of the earlier vectors gives an upper bound for each factor.
+Every factor is at most one since $R(u,v)\le1/p(uv)$ on an edge,
+by keeping just its energy term.
+
+\subsection{The local entries}
+For the conductances of Lemma~\ref{lem:balance},
+equation \eqref{eq:star} becomes
+\[
+ h_k=(18p_i p_j+1-2p_k)/42
+ \qquad(\{i,j,k\}=\{0,1,2\}).
+\]
+The same identity holds when all $p_i=1/3$ and all $q_i=2/3$.
+The projection formulas below use only \eqref{eq:star}.
+
+Consider a central edge $wy$ of index $a$. Write $v_j$ for the
+other neighbours of $w$ and $x_i$ for those of $y$, with indices
+different from $a$. Use $\Pi$ for the orthogonal projection off
+$e_{wy}$. Define
+\[
+ L_{ai}=q_i-\frac{h_{3-a-i}^2}{p_a p_i q_a},\qquad
+ C_{ji}=p_jp_i\langle\Pi e_{wv_j},\Pi e_{yx_i}\rangle_*,
+ \qquad r_{aj}=h_{3-a-j}/q_a.
+\]
+Here indices are $0,1,2$. The squared length of each projected
+edge vector with its factor $\sqrt{p_i}$ is $L_{ai}>0$, by
+\eqref{eq:star} and linear independence. We first determine
+the row sums of $C$. In fact
+\[
+ \sum_{i\ne a}p_i e_{yx_i}=-L\dd_y+p_a e_{wy},\qquad
+ \Pi e_{wv_j}=e_{wv_j}-\frac{h_{3-a-j}}{p_j q_a}e_{wy}.
+\]
+Self-adjointness of $\Pi$ and the identity for $L\dd_y$ give
+\[
+ \sum_{i\ne a} C_{ji}
+   =-p_j\langle\Pi e_{wv_j},L\dd_y\rangle_*
+   =-p_j(\Pi e_{wv_j})(y)=r_{aj}.
+\]
+
+For a walk with last two labels $j,a$ the next squared-length
+factor for label $i$ is at most
+\begin{equation}\label{eq:turn}
+ T_{jai}=L_{ai}-\frac{C_{ji}^2}{p_j p_i L_{aj}}.
+\end{equation}
+This is a second orthogonal projection, off $\Pi e_{wv_j}$.
+In particular $T_{jai}\ge0$. Signs of individual edge orientations
+do not affect these squared lengths.
+
+We compare sums of sixteenth powers. For a target $M_0>0$ write
+\[
+ S_m(M_0)=M_0^{15m}\sum_{|\gamma|=m}D(\gamma)^{16}.
+\]
+If $S_m(M_0)$ decays exponentially, then $\mu(G)>M_0$.
+Indeed Lemma~\ref{lem:tree} and H\"older give
+\[
+ 1\le (c_m/M_0^m)^{15}S_m(M_0).
+\]
+We use $M_0=M$ except in Corollary~\ref{cor:edge}.
+
+\subsection{A transfer on six ordered pairs}
+Use the last two edge labels $(j,a)$ as the state. In a repeated
+orbit, retain the incoming label and assign the remaining labels
+once for the prefix before branching. Carry the chosen label to
+the other endpoint. Each allowable next label $i$ thus determines
+at most one edge and gives state $(a,i)$. Steps revisiting
+vertices can be omitted throughout.
+
+For each row there is a $t\in[0,1]$ such that, on setting
+$t_j=t$ and $t_{3-a-j}=1-t$, we have
+$|C_{ji}|\ge |r_{aj}|t_i$ for both $i\ne a$. This follows from
+$\sum_{i\ne a}|C_{ji}|\ge |r_{aj}|$ by taking the shares
+proportional to the absolute values, with arbitrary shares if
+both vanish. For each state let $I_{ja}$ be a compact real interval
+that contains at least one such share $t$ for every
+realization of that state. We use $[0,1]$ unless we prove a
+restriction. The interval may extend beyond $[0,1]$. We only use a
+share in $[0,1]$ to square the two absolute-value inequalities.
+Enlarging the domain of the subsequent maximum preserves the upper
+bound. Define a map $F$ on nonnegative six-vectors $b$ by
+\begin{align}
+ F(b)_{ja}
+ &=M_0^{15}\max_{t\in I_{ja}}
+   \sum_{i\ne a}[U_{ai}-V_{jai}t_i^2]_+^{16}\,b_{ai},
+ \label{eq:map}\\
+ U_{ai}&=L_{ai},\qquad
+ V_{jai}=\frac{r_{aj}^2}{p_j p_i L_{aj}},\qquad [v]_+=\max(v,0).
+ \nonumber
+\end{align}
+The positive part permits the use of shares beyond those
+realized by the graph. The map is monotone and positively
+homogeneous. Let $\mathbf1$ be the vector of ones. Induction on
+the number of remaining edges using \eqref{eq:turn} gives
+\[
+ S_m(M_0)\le 6 M_0^{30}\max_{j\ne a}
+      \big(F^{m-2}(\mathbf1)\big)_{ja}\qquad(m\ge2).
+\]
+Here superscripts on $F$ denote iteration. The first two edges
+have at most six choices and each factor is at most one.
+If $F(b)\le\rho b$ for some strictly positive vector $b$ and
+$0<\rho<1$, then
+\[
+ F^n(\mathbf1)\le \rho^n b/\min_{j\ne a} b_{ja}
+\]
+by monotonicity and homogeneity. Thus $S_m(M_0)$ decays
+exponentially. Taking $m$th roots in the H\"older inequality in fact gives
+$\mu(G)\ge M_0\rho^{-1/15}$. The vector may depend on the
+conductances, which are fixed for all walk lengths.
+
+\begin{corollary}\label{cor:edge}
+If $G$ is triangle-free and edge-transitive, then $\mu(G)>16427/10000$.
+\end{corollary}
+\begin{proof}
+Use $p_i=1/3$. Edge transitivity gives $q_i=2/3$, so
+$L_{ai}=5/8$ and $r_{aj}=1/12$. The two upper bases in
+\eqref{eq:map} are $5/8-t^2/10$ and $5/8-(1-t)^2/10$ for
+$0\le t\le1$. We use power fourteen here. Put $U=16427/10000$
+and $x=4t(1-t)$. The two bases multiplied by $40$ are
+$23+x\pm2\sqrt{1-x}$ in some order. The sum of their original
+fourteenth powers times $U^{13}$ is therefore
+\[
+ \frac{U^{13}}{40^{14}}P(x),\qquad
+ P(x)=2\sum_{j=0}^7 \binom{14}{2j}4^j(1-x)^j(23+x)^{14-2j}.
+\]
+By the binomial theorem the coefficients of $P$ of orders five
+through twelve are negative and its last two are $-84,2$.
+Thus the terms of order at least five sum to a nonpositive number
+on $[0,1]$. Rounding the scaled coefficients of orders zero through
+four upwards in ten-thousandths gives
+\[
+ 10000\frac{U^{13}}{40^{14}}P(x)\le
+ T(x):=9569+1022x-471x^2-153x^3-22x^4 .
+\]
+For instance the coefficient of $x^m$ in $P$ is the sum of
+\[
+  2\binom{14}{2j}4^j(-1)^r\binom jr
+     \binom{14-2j}{m-r}23^{14-2j-m+r}
+\]
+over $0\le r\le j\le7$ with $0\le m-r\le14-2j$.
+The quartic is concave on $[0,1]$. Its tangent at $19/25$ has
+slope $36433/15625>0$ and value $3906143361/390625<10000$ at one.
+Hence the normalized row sum is bounded by a constant $c<1$.
+The induction with powers fourteen and thirteen in place of
+sixteen and fifteen gives
+$U^{13m}\sum_{|\gamma|=m}D(\gamma)^{14}\le6U^{26}c^{m-2}$
+for $m\ge2$. H\"older gives $\mu(G)\ge Uc^{-1/13}>U$.
+\end{proof}
+
+\subsection{A voltage test at both ends}
+Suppose the girth is at least six and use the conductances of
+Lemma~\ref{lem:balance}. They satisfy $p_k\le1/2$, since each
+of the other two is at least half the largest. Put
+\[
+ e_k=\frac{24}{25}p_k^2\left(1+\sum_{h\ne k}p_h^2\right).
+\]
+We claim that for $i,j\ne a$,
+\begin{equation}\label{eq:branch}
+ 2 C_{ji}\le p_j L_{aj}+p_i L_{ai}-e_j-e_i .
+\end{equation}
+The charge $\Pi(p_j e_{wv_j}-p_i e_{yx_i})$ has squared
+inverse energy $p_j L_{aj}+p_i L_{ai}-2C_{ji}$.
+Extend the path $v_j,w,y,x_i$ by the two other incident edges at
+each of its ends. This gives a tree on eight vertices. Indeed,
+any identification would yield a nonbacktracking closed walk
+of length at most five. An extra edge can only join leaves at
+opposite ends, the only pairs at tree distance five.
+Such edges form a matching, since two edges to a pair of siblings
+would give a four-cycle through their parent.
+
+Give $v_j,x_i$ voltages $6p_j/5,-6p_i/5$ respectively. On a leaf
+reached from a terminal of voltage $b$ by an edge of label $h$
+put $y_h=2p_h b/3$. Set all other voltages to zero. Since $w,y$
+have equal voltage, projection does not affect the pairing.
+Initially charge each leaf for all its remaining edges as if their
+other ends were grounded. An edge of conductance $p$ between leaves
+of voltages $u,v$ requires the correction
+$-2puv\le (u^2+v^2)/2$. The matching property therefore permits
+an extra cost of half the squared voltage per leaf. For a terminal
+of label $k$ the resulting upper energy is
+\[
+ p_k b^2+\sum_{h\ne k}
+ \left(p_h(b-y_h)^2+(3/2-p_h)y_h^2\right)
+ =\left(1-\frac23\sum_{h\ne k}p_h^2\right)b^2.
+\]
+Subtracting this from $2p_k|b|$ at $|b|=6p_k/5$ gives $e_k$.
+The variational formula proves \eqref{eq:branch}.
+
+\section{A comparison on one triangle}\label{sec:cert}
+This section proves the estimate needed at girth at least six. The
+ordered conductance profiles allowed by Lemma~\ref{lem:balance} lie in
+one triangle, and on the whole triangle we exhibit a positive
+comparison vector for the six-state transfer map.
+
+Order the conductances of Lemma~\ref{lem:balance} increasingly,
+allowing ties. Put
+\[
+ O=(80,80,80),\qquad A=(60,60,120),\qquad B=(48,96,96).
+\]
+The barycentric coordinates of $240p$ in $OAB$ are
+$3(2p_0-p_2),4(p_2-p_1),5(p_1-p_0)$. They are nonnegative
+and sum to one. Use homogeneous variables $X,Y,Z\ge0$, not all
+zero, with
+\[
+ (A_0,A_1,A_2)=XO+YA+ZB,\qquad
+ s=\sum_i A_i=240(X+Y+Z),\qquad p_i=A_i/s.
+\]
+For each state $ja$ let $l$ be linear in $X,Y,Z$ with the
+following coefficients, taking the zero form for omitted states.
+\[
+\begin{array}{c|cccc}
+ ja&02&12&20&21\\\hline
+ l&(15,57,-49)&(15,57,100)&(15,70,-65)&(15,70,100)
+\end{array}
+\]
+\begin{lemma}\label{lem:cover}
+With these conductances we may take
+$I_{ja}=[\epsilon,1-\epsilon]$, where $\epsilon=l/s$ in row
+$ja$. With $M_0=M$, the map \eqref{eq:map} then satisfies
+$F(b)\le\rho b$ for some strictly positive six-vector $b$,
+where $\rho=4999/5000$.
+\end{lemma}
+The proof has two parts. After clearing positive denominators, the
+interval assertion becomes the positivity of eight forms of degree six
+in $X,Y,Z$, each with all coefficients positive. The inequality
+$F(b)\le\rho b$ is then reduced, row by row, to the positivity of
+further forms whose coefficients are computed by the program in the
+appendix.
+\begin{proof}
+Using cyclic indices, put
+\[
+ Q_i=11s+9A_i,\qquad H_i=18A_{i-1}A_{i-2}+s(s-2A_i).
+\]
+Then $q_i=Q_i/(21s)$ and $h_i=H_i/(42s^2)$.
+For a row $(j,a)$ put $f=3-a-j$ and for $i\in\{j,f\}$ set
+$i'=3-a-i$ and $N_i=4 A_a A_i Q_a Q_i-H_{i'}^2$.
+Substitution into \eqref{eq:map} gives
+\[
+ U_{ai}=\frac{N_i}{84s A_a A_i Q_a},\qquad
+ V_{jai}=\frac{21s A_a H_f^2}{A_i Q_a N_j}.
+\]
+Here $N_j>0$ on actual profiles since $L_{aj}>0$.
+
+\paragraph{The intervals.}
+We have $-65/240\le\epsilon\le5/12$. When $\epsilon\le0$
+the interval contains $[0,1]$. Otherwise use
+$r_{aj}=H_f/(2sQ_a)>0$, since $p_f\le1/2$ and $A_aA_j>0$.
+Put $D_i=A_i^2(s^2+\sum_{h\ne i}A_h^2)$.
+Subtract the right side of \eqref{eq:branch} from
+$2(1-\epsilon)r_{aj}$ and multiply by $2100s^4 A_a Q_a>0$.
+The result is
+\[
+ Z_i=25s^2\big[84 A_a(s-l)H_f-N_j-N_i\big]
+     +2016 A_a Q_a(D_j+D_i).
+\]
+All 28 coefficients of each of these eight degree-six forms
+are strictly positive. Thus both $C_{ji}$ are less than
+$(1-\epsilon)r_{aj}$. Since they sum to $r_{aj}$, both exceed
+$\epsilon r_{aj}$. Taking $t=C_{jj}/r_{aj}$ proves the interval
+assertion, including at ties.
+
+\paragraph{The comparison vector.}
+In lexicographic order of the states let
+\[
+ g=(X+Y+Z)(100000X\mathbf1+Yu+Zv)+YZw',
+ \qquad b_{ja}=g_{ja}^{16},
+\]
+where
+\[
+\begin{array}{c|rrrrrr}
+ &01&02&10&12&20&21\\\hline
+ u&100000&89740&100000&89740&98143&98143\\
+ v&92637&92637&100000&89683&100000&89683\\
+ w'&6660&10309&9081&5453&9469&6410
+\end{array}
+\]
+Every entry of $g$ is positive. The mixed term vanishes on both
+sides corresponding to ties. For the two exits we have
+\begin{align*}
+ D&=84s A_a Q_a N_j A_j A_f g_{ja},\\
+ E_i&=N_iN_j A_{i'}g_{ai},\qquad
+ B_i=1764s^2 A_a^2 H_f^2 A_{i'}g_{ai},\\
+ (U_{ai}-V_{jai}t_i^2)\frac{g_{ai}}{g_{ja}}
+ &=\frac{E_i-t_i^2B_i}{D}.
+\end{align*}
+Write $w=s-2l$ in the current row. The allowed shares are
+$t_i=(l+w x_i)/s$ with $x_j=x$, $x_f=1-x$, $0\le x\le1$.
+In particular
+\begin{align*}
+ D'&=s^2 D, & E'_i&=s^2 E_i-l^2 B_i,\\
+ J_i&=2lw B_i, & V_i&=w^2 B_i,\\
+ \frac{E_i-t_i^2 B_i}{D}
+   &=\frac{E'_i-J_i x_i-V_i x_i^2}{D'} .
+\end{align*}
+The polynomials $D',E'_i,J_i,V_i$ are homogeneous of degree
+thirteen, allowing zero polynomials. For an exponent triple
+$\nu$ of nonnegative integers of sum thirteen, write
+$X^\nu=X^{\nu_1}Y^{\nu_2}Z^{\nu_3}$ and use a subscript
+$\nu$ to denote its coefficient. All 105 coefficients $D'_\nu$
+are strictly positive in each row.
+
+Let $k=24$. Split $[0,1]$ into $k$ equal intervals. On each
+interval the chord of the normalized quadratic raised by
+$V_i/(4k^2D')$ is an upper bound. Indeed $V_i\ge0$ and the
+product of the distances to the two endpoints is at most
+$1/(4k^2)$. This argument allows either sign of $J_i$.
+For $m=0,\ldots,k$ put
+\[
+ C_{i,m}^*=4k^2 E'_i-4km J_i+(1-4m^2)V_i .
+\]
+At $x=m/k$ the pair of raised endpoint values is
+$(C_{j,m}^*,C_{f,k-m}^*)/(4k^2 D')$. The same interpolation
+parameter applies to both chords. Moreover this endpoint pair
+is a convex combination of the pairs
+\[
+ \frac{(C_{j,m,\nu}^*,C_{f,k-m,\nu}^*)}{4k^2D'_\nu}
+ \quad\text{with weights}\quad
+ \frac{D'_\nu X^\nu}{D'}.
+\]
+Since $(x,y)\mapsto[x]_+^{16}+[y]_+^{16}$ is convex and
+coordinatewise nondecreasing, $F(b)_{ja}/b_{ja}$ is at most
+the maximum over $m,\nu$ of
+\[
+ \frac{184^{15}\big([C_{j,m,\nu}^*]_+^{16}
+             +[C_{f,k-m,\nu}^*]_+^{16}\big)}
+      {113^{15}(4k^2 D'_\nu)^{16}} .
+\]
+In the stated order the row maxima rounded upwards in
+millionths are
+\[
+ (999474,999513,999434,999489,999404,999445).
+\]
+Each is below $999800$. This proves the contraction.
+Appendix~\ref{sec:coefficients} gives the integer calculation
+of the branch and denominator signs and the
+$6\cdot105\cdot25=15750$ paired inequalities.
+\end{proof}
+
+\section{Short cycles}\label{sec:short}
+A useful elementary observation is that a graph in the class
+which is not edge-transitive has an invariant perfect matching.
+Indeed the positive incident multiplicities of the undirected
+edge orbits sum to three, so one of them is one.
+
+\begin{lemma}\label{lem:five}
+If the graph has girth five and is not edge-transitive, the
+complement of an invariant perfect matching consists of pentagons.
+\end{lemma}
+\begin{proof}
+Write $m(v)$ for the matching partner of $v$. The remaining
+components are cycles or double rays. A pentagon with no matching
+edge gives the assertion by transitivity. A pentagon with just
+one matching edge puts its two endpoints in the same component.
+Transitivity would then put every matching edge within a component,
+so there is just one component, necessarily a double ray.
+Identify it with $\mathbb Z$. Its transitive group of induced
+symmetries contains translation by two since the translations form
+a subgroup of index at most two in the acting group and hence
+have at most two orbits on $\mathbb Z$. A pair at distance four
+cannot be matched invariantly under translation by four.
+
+In the remaining case some pentagon uses two matching edges.
+Its two consecutive nonmatching edges give a path of length two
+whose endpoints have adjacent partners in the complement.
+By transitivity on the middle vertex this holds for every such
+path. Each vertex has exactly two vertices at distance two within
+its component, so the involution $m$ exchanges the distance-two
+and adjacency relations in the complement. A path of length two
+therefore maps to two successive distance-two steps with distinct
+ends that are adjacent. Those steps have the same direction along
+their component, so displacement four is congruent to $1$ or
+$-1$ on it. With girth at least five the component has length
+five. Transitivity finishes the proof.
+\end{proof}
+
+\subsection{Triangles, squares and the ladder}
+The following structural facts are due to Grimmett and Li
+\cite[Lemmas 7.5 and 7.6]{cubic}. We give the local arguments
+to clarify which square decompositions occur.
+\begin{lemma}\label{lem:small}
+At girth three every vertex belongs to exactly one triangle.
+At girth four every vertex belongs to exactly one square unless
+the graph is the doubly infinite ladder.
+\end{lemma}
+\begin{proof}
+If two triangles meet they share an edge $uv$, since the degree is
+three. Write $w,w'$ for the third vertices. Both $u,v$ have all
+their neighbours in this diamond. By transitivity $w$ lies in a
+second triangle, forcing $w$ adjacent to $w'$ and giving a finite
+complete component, a contradiction.
+
+At girth four, two different vertices cannot have the same
+neighbourhood. Otherwise all classes of vertices with identical
+neighbourhoods have the same size greater than one, and every
+neighbourhood is a union of such classes. The size divides three,
+so it is three, giving a complete bipartite component on six
+vertices. Consequently any two edges at a vertex lie together
+in at most one square. Indeed, two different completions would
+give their other endpoints three common neighbours.
+
+By transitivity the number of squares at a vertex is constant
+and at most three. Suppose it is three. At a vertex $v$ with
+neighbours $a,b,c$ write $d_{ab},d_{bc},d_{ca}$ for the opposite
+corners of its three squares. These are distinct, since a common
+corner is adjacent to all of $a,b,c$. The square at $a$ through
+$d_{ab}$ and $d_{ca}$ has a fourth vertex outside the seven
+already named. It cannot be $b$ or $c$ by the same neighbourhood
+obstruction, or $v$ or $d_{bc}$ by the absence of triangles.
+This vertex is the sole remaining neighbour of both corners.
+The square at $b$ through $d_{ab}$ and $d_{bc}$ therefore forces
+the same fourth vertex. This closes a finite cube component.
+
+If there are two squares at every vertex, the edges in two
+squares form a perfect matching. Each square contains two
+opposite matching edges, since it uses the unique such edge
+at each vertex. Regard the matching edges as rungs and the
+squares as edges joining rungs. The resulting connected infinite
+graph is two-regular without loops, hence a double ray
+(a parallel pair would be a finite component). Along this ray
+order the two ends of each successive rung to agree with the
+two square sides joining their ends. This identifies the graph with
+the ladder.
+\end{proof}
+
+\begin{lemma}\label{lem:ladder}
+The doubly infinite ladder has connective constant $\phi$.
+\end{lemma}
+\begin{proof}
+Represent the vertices as $(i,j)\in\mathbb Z\times\{0,1\}$,
+with rail steps changing $i$ by one and rungs switching $j$.
+For a positive weight $z$ per edge, walks moving to the right
+with an optional rung before each rail step have total weight
+$\sum_{n\ge0}(z+z^2)^n$. The series diverges at $1/\phi$.
+
+After ignoring rungs, the sequence of rail steps of a self-avoiding walk changes
+direction at most twice. Each turn uses both vertices of its
+column, so it occurs in a column unvisited before the arrival
+there. If the first run goes right, the second turn must be
+strictly left of the starting column. A third turn would have
+to be strictly right of the first turn. This requires crossing
+the cut immediately right of the starting column three times,
+although it has only two edges. Reflection handles the other
+initial direction. Thus every walk is a concatenation of at most
+three pieces, each with only one rail direction and possibly a
+final rung. Each piece from a fixed vertex has weight sum at most
+$2(1+z)/(1-z-z^2)$ for $0<z<1/\phi$. This gives convergence
+there and proves the claim by the radius of convergence.
+\end{proof}
+
+\section{Weighted paths through short cycles}\label{sec:quotients}
+
+For an infinite connected simple vertex- and edge-transitive
+graph $X$ of degree $d$, replace each vertex by a cycle of length
+$d$. Its vertices, called ports, correspond to the incident edges
+in some cyclic order. Each original edge joins the corresponding
+ports of two cycles and is called external. Write $c_n^*$ for
+the number of self-avoiding walks from a fixed port in this
+expansion. No symmetry of the chosen orders is assumed.
+The two possible arcs at each turn give the crossing weights
+of Grimmett and Li \cite[proof of Proposition 7.4]{cubic}.
+We retain the dependence on the exit in a weighted determinant
+bound.
+
+\begin{lemma}\label{lem:lift}
+For $d=4,5$ one has $\liminf_n (c_n^*)^{1/n}>\Lambda$.
+\end{lemma}
+\begin{proof}
+Give the edges of $X$ unit conductance. At a vertex $o$, let $K$
+be the Gram matrix of the outward differences on its neighbour
+set $N$ in the unit inverse energy form. Then
+\[
+ K_{ii}=q=2/d,\qquad K\mathbf1=\mathbf1 .
+\]
+Indeed the resolvent proof in Section~\ref{sec:balance} with
+conductances $1/d$ gives sum two in any degree. Scaling all
+conductances by $d$ divides inverse energy by $d$, leaving
+the Gram matrix of the square-root weighted differences unchanged.
+Edge transitivity gives the common diagonal. The sum of outward
+differences is minus the unit Laplacian applied to $\delta_o$,
+giving the row sums as in \eqref{eq:star}.
+
+Fix distinct neighbours $i,j$, put $s=K_{ij}$, and on $N$ let
+$f$ be the indicator of $\{i,j\}$ minus $q\mathbf1$. Extend it
+by zero. Its entries sum to zero, so its inverse energy is
+$f^{\mathsf T}Kf=2q+2s-4q+dq^2=2s$. Its squared norm is
+$2(d-2)/d$. Each neighbourhood induces a regular graph of degree $k$,
+the number of triangles containing any edge. We have $k<d-1$,
+since otherwise the vertex and its neighbours form a complete
+component. Since $dk$ is even, $k\le2$ in both degrees.
+Writing $A_N$ for the neighbourhood adjacency matrix gives
+\[
+ f^{\mathsf T}A_N f=2\mathbf1_{i\sim j}-4k/d,\qquad
+ \mathcal E_1(f)=d\|f\|^2-f^{\mathsf T}A_N f\le2(d-2)+8/d .
+\]
+Testing multiples of $f$ gives $2s\ge\|f\|^4/\mathcal E_1(f)$.
+With the row sum this yields
+\[
+ l:=\frac{(d-2)^2}{d(d(d-2)+4)}\le s\le u:=1-q-(d-2)l .
+\]
+
+\paragraph{A weighted row.}
+Fix $z=113/184$, the weight of one step in the expansion.
+For an incoming edge of $X$ and an exit at cyclic distance
+$j\in\{1,\ldots,d-1\}$, the two arcs followed by the external
+step have total weight $z^{j+1}+z^{d-j+1}$. The $d-1$ exit
+weights $W_i$ consist of $d-3$ copies of $A=z^3+z^{d-1}$
+and two of $B=z^2+z^d>A$.
+
+Write $s_i$ for the corresponding off-diagonal entries in the
+incoming row of $K$. Projection off the preceding edge bounds the
+next determinant factor by $q-s_i^2/q$. Let $H(s)=(q-s^2/q)^8$.
+The chord from $l$ to $u$ dominates $H$ on $[l,u]$. Indeed
+$0<l<u<q$, the sign of $H''(s)$ is that of $15s^2-q^2$, and
+\[
+ -(u-l)H'(l)/H(l)=16l(u-l)/(q^2-l^2)>1 .
+\]
+Thus $H$ starts below the chord immediately to the right of $l$,
+since its initial slope is smaller. The difference decreases
+on the initial concave part and is nonpositive on the convex
+remainder by the endpoint bounds.
+
+Now $t_i=(s_i-l)/(u-l)$ are nonnegative and sum to one.
+Multiplying the chord bounds by $W_i^{-7}$, and using
+$\sum_i t_i W_i^{-7}\ge B^{-7}$, gives
+\[
+ \sum_i\frac{H(s_i)}{W_i^7}
+ \le R_d:=\frac{(d-3)H(l)}{A^7}+\frac{H(l)+H(u)}{B^7}.
+\]
+The rational comparisons are
+\[
+\begin{array}{c|cc|c|c}
+d&l&u&16l(u-l)/(q^2-l^2)&\lfloor 10^6 R_d\rfloor\\\hline
+4&1/12&1/3&48/35&990301\\
+5&9/95&6/19&3024/1363&897453
+\end{array}
+\]
+so $R_d<1$ in both cases.
+
+\paragraph{Stopping the lift.}
+For a rooted self-avoiding path $\gamma$ of length $m\ge1$ in
+$X$, let $W(\gamma)$ be the product of the $m-1$ interior
+exit weights, with empty product one. Lemma~\ref{lem:tree}
+and its determinant formula apply in any finite degree.
+By the row bound, including even exits that revisit vertices
+when taking an upper bound at a single step,
+\[
+ \sum_{|\gamma|=m} D(\gamma)^8/W(\gamma)^7
+ \le d q^8 R_d^{m-1}.
+\]
+There are $d$ first edges and each has determinant $q$.
+
+Fix $n\ge1$ and take the path from the root to the sink in a
+wired spanning tree of $X$ with boundary beyond distance $n$.
+Starting at the prescribed port, take a fixed shortest arc to
+the first exit, possibly of length zero, then the first external
+step. Its total length $r$ satisfies $1\le r\le d$.
+At each later crossing choose either arc independently with
+probability proportional to its weight including the external step.
+Stop just after the first external step at which the lifted length
+is at least $n$. Each crossing uses between one and $d$ steps.
+Thus the projection has $\lceil n/d\rceil\le m\le n$ edges
+and the lift $\eta$ has $n\le |\eta|\le n+d-1$.
+The lift is self-avoiding since its cycles are distinct.
+The external steps recover the projection $\gamma$ and the
+internal steps identify all arc choices.
+
+For any fixed tree path beginning with $\gamma$, the probability
+of the specified arc choices up to that point is $p_\eta=z^{|\eta|-r}/W(\gamma)$.
+For fixed $\gamma$ these probabilities sum to at most one over
+its stopped lifts, since stopping selects a subset of all arc
+choices along $\gamma$. The prefix requires the tree to contain
+$\gamma$. Sum over all abstract stopped lifts of self-avoiding
+prefixes, assigning probability zero to unrealized prefixes.
+Taking the wired limit in this fixed finite sum gives $1\le\sum_\eta D(\gamma)p_\eta$.
+With $Z=\sum_\eta z^{|\eta|}$, H\"older gives
+\begin{align*}
+ 1&\le Z^7\sum_\eta D(\gamma)^8 p_\eta^8 z^{-7|\eta|}\\
+  &\le Z^7 z^{-7d} d q^8 R_d^{\lceil n/d\rceil-1}/(1-R_d).
+\end{align*}
+Here $p_\eta^8 z^{-7|\eta|}=p_\eta z^{-7r} W(\gamma)^{-7}$,
+and the final bound sums the geometric tail over $m$.
+Each $n$-edge prefix has at most $2^j$ continuations of length
+$j$, since the expansion is cubic and $n\ge1$. Thus
+$Z\le c_n^* z^n\sum_{j=0}^{d-1}(2z)^j$. Taking $n$th roots gives
+$\liminf_n(c_n^*)^{1/n}\ge z^{-1}R_d^{-1/(7d)}>\Lambda$.
+Indeed $R_d<199/200$ and
+$(199/200)^{15}<(4999/5000)^{35}\le(4999/5000)^{7d}$.
+\end{proof}
+
+\section{Completion of the proof}\label{sec:completion}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+At girth at least six, including infinite girth, the ordered-pair
+bound and Lemmas~\ref{lem:balance} and \ref{lem:cover} give
+$\mu(G)\ge (184/113)(5000/4999)^{1/15}=\Lambda$.
+For the remaining cases put $z_0=113/184-1/100000$. Then
+$16427/10000>1/z_0>\Lambda$, since
+$(184z_0/113)^{15}<4999/5000$. At girth five the
+edge-transitive case follows from Corollary~\ref{cor:edge}.
+The remaining girth-five graphs have an invariant decomposition
+into pentagons by Lemma~\ref{lem:five}. Lemma~\ref{lem:ladder}
+handles the ladder.
+
+Contract the disjoint triangles or squares of Lemma~\ref{lem:small}
+or the pentagons just obtained. The resulting graph $X$ is
+connected and infinite. There are no chords by the girth, hence
+no quotient loops. Each port specifies one directed external edge
+out of its cycle and conversely. Thus the induced action is
+transitive on directed edges, including individual parallel copies.
+The common edge multiplicity divides the degree and cannot equal
+the degree by infinitude and connectedness. In degrees three and
+five $X$ is therefore simple. In degree four it is simple or a
+doubled double ray, since a connected infinite simple two-regular
+graph is a double ray. Lemma~\ref{lem:lift} settles the simple
+cases in degrees four and five.
+
+In degree three $X$ is triangle-free. Otherwise
+Lemma~\ref{lem:small} gives two incident edges in a triangle and
+one in none, contrary to edge transitivity.
+Thus $\mu(X)>16427/10000$ by Corollary~\ref{cor:edge}. Set $z=z_0$.
+Lift each rooted self-avoiding path of $m\ge1$ edges of $X$,
+starting at a fixed port with a shortest arc to the first exit.
+As in Lemma~\ref{lem:lift}, the lifts are distinct, and each
+interior crossing offers two arcs. Their total weight including
+the external step is $z^2+z^3$. The walk series dominates
+$z^3\sum_{m\ge1}c_m(X)(z^2+z^3)^{m-1}$, which diverges since
+$(16427/10000)(z^2+z^3)>1$. Thus $\mu(G)\ge1/z_0>\Lambda$.
+
+In the doubled double ray the two ports facing a fixed neighbour
+must be opposite. If adjacent, the pair at the other end is also
+adjacent by transitivity on directed edges. The two external edges and
+the two adjacent sides then form a second square at each of
+these ports. Thus, entering from the left, both exits to the
+right are adjacent to the entry. Moving forward from a fixed
+left-facing port gives total weight $(2(z^2+z^4))^m$ for $m$
+crossings. At $z=z_0$ we have $2(z^2+z^4)>1$.
+The series again diverges, giving $\mu(G)\ge1/z_0>\Lambda$.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item Determine the infimum of $\mu(G)$ over the class with the ladder
+removed. The theorem gives the lower bound $\Lambda>184/113$. The
+girth-three step closes with a margin below $10^{-5}$ and the
+certificate of Lemma~\ref{lem:cover} has little room, so a substantial
+improvement may require a sharper estimate for triangle expansions and
+a finer cover of the profile triangle.
+\item For $d\ge4$, which infinite connected $d$-regular
+vertex-transitive graph minimizes the connective constant? The local
+transfer map of Section~\ref{sec:tree} has six states because each
+vertex has two exits; for larger degree the state space and the
+certificate grow, and no candidate minimizer is singled out here.
+\item Is there a proof of Lemma~\ref{lem:cover} by a structural
+inequality instead of an exact cover of the triangle? Its sixteenth
+roots of the comparison vector are quadratic, which suggests a hidden
+convexity, but we do not know one.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\sloppy The exact computations are in five Python files.
+\texttt{check\_cover.py}, printed in Appendix~\ref{sec:coefficients},
+computes the row maxima of Lemma~\ref{lem:cover};
+\texttt{check\_cover\_intervals.py} proves the same inequalities on
+full intervals by a separate interpolation, and
+\texttt{check\_cover\_sympy.py} recomputes the row maxima with SymPy
+polynomials. \texttt{check\_short\_cycles.py} gives the bound of
+Corollary~\ref{cor:edge} and the weighted crossings of
+Section~\ref{sec:quotients}, and \texttt{check\_fixed\_point.py} checks
+the rational identities on the boundary of the conductance region of
+Section~\ref{sec:balance}. All files except
+\texttt{check\_cover\_sympy.py} use only the Python standard library and
+exact rational arithmetic. The source files and the compiled paper are
+at
+\texttt{https://github.com/yspennstate/\allowbreak minimum-connective-constant-cubic-vertex-transitive}.\par}
+
+\section*{Acknowledgments}
+This work was done with over a hundred AI agents, OpenAI Codex and
+Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo} and
+working inside the Brain framework~\cite{BrainFramework}; see also the
+Math Brain paper~\cite{MathBrainPaper}. The Brain held the earlier
+arguments, the calculations and the objections raised in the audits,
+so that each agent started from the work of the agents before it.
+
+\section*{Funding}
+The research presented in this paper was supported by the European
+Research Council (ERC) under the European Union's Horizon Europe
+research and innovation program (grant agreement No.~101041711). It
+was also supported by the Simons Foundation as part of the
+Collaboration on the Mathematical and Scientific Foundations of Deep
+Learning, by Heights Labs, by Convex Nexus Capital, by the Israel
+Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by
+Axia through the BRAG Research Partnership. Computational resources
+were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and
+has a management role at Convex Nexus Capital. These entities are
+included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open
+problems in mathematics. The author chose the project, its goals and
+its list of problems, from which this question of Grimmett and Li was
+taken, and directed the work of the agents. Results known before this
+work are those cited in the introduction, in particular the value for
+the ladder and the planar and two-ended cases \cite{cubic,twowe}; the
+lower bound for the whole class, the uniqueness of the minimizer and
+the gap above the golden mean are new. Over a hundred AI agents, OpenAI
+Codex and Claude (Anthropic), worked on this research program at
+different times, connected to Math
+Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain
+framework~\cite{BrainFramework}; the Brain kept the arguments, the
+calculations and the objections raised in the audits, so that each
+agent started from the work of the agents before it. For this
+paper an OpenAI Codex agent developed the proof and the certificate
+code and wrote the manuscript. A Claude Opus 5.5 agent (Anthropic) checked
+every lemma, recomputed the certificate of Lemma~\ref{lem:cover} and
+the numerical constants in exact rational arithmetic with separately
+written code, and prepared the text for publication. A second OpenAI Codex agent, working separately, refereed the final text and reran the five programs. Citations were
+checked against the arXiv and journal listings. No proof assistant was
+used. The human author directed and authorized the release of this
+paper, stands behind every mathematical claim, citation and any
+remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{20}
+\bibitem{dcs} H. Duminil-Copin and S. Smirnov,
+\emph{The connective constant of the honeycomb lattice equals $\sqrt{2+\sqrt2}$},
+Ann. of Math. \textbf{175} (2012), 1653--1665; doi:10.4007/annals.2012.175.3.14.
+\bibitem{twowe} A. Georgakopoulos and A. Wendland,
+\emph{A study of 2-ended graphs via harmonic functions},
+arXiv:2304.13317 (2023).
+\bibitem{grantli} B. Grant and Z. Li,
+\emph{Self-avoiding walks on cubic graphs and local transformations},
+arXiv:2601.12571, 2026.
+\bibitem{grig} G. R. Grimmett,
+\emph{Connective constants of Grigorchuk graphs}, arXiv:2608.19349.
+\bibitem{survey} G. R. Grimmett and Z. Li,
+\emph{Self-avoiding walks and connective constants}, in
+\emph{Sojourns in Probability Theory and Statistical Physics III},
+Springer Proc. Math. Stat. \textbf{300}, Springer, Singapore, 2019,
+215--241; doi:10.1007/978-981-15-0302-3\_8; arXiv:1704.05884.
+\bibitem{fisher} G. R. Grimmett and Z. Li,
+\emph{Self-avoiding walks and the Fisher transformation},
+Electron. J. Combin. \textbf{20}(3) (2013), P47,
+doi:10.37236/2659.
+\bibitem{regular} G. R. Grimmett and Z. Li,
+\emph{Bounds on connective constants of regular graphs},
+Combinatorica \textbf{35} (2015), 279--294; doi:10.1007/s00493-014-3044-0.
+\bibitem{strict} G. R. Grimmett and Z. Li,
+\emph{Strict inequalities for connective constants of transitive graphs},
+SIAM J. Discrete Math. \textbf{28} (2014); doi:10.1137/130906052.
+\bibitem{cubic} G. R. Grimmett and Z. Li,
+\emph{Cubic graphs and the golden mean}, Discrete Math.
+\textbf{343} (2020), 111638.
+\bibitem{hm} J. M. Hammersley and K. W. Morton,
+\emph{Poor man's Monte Carlo}, J. Roy. Statist. Soc. Ser. B
+\textbf{16} (1954), 23--38; doi:10.1111/j.2517-6161.1954.tb00145.x.
+\bibitem{hss} T. Hara, G. Slade and A. D. Sokal,
+\emph{New lower bounds on the self-avoiding-walk connective constant},
+J. Stat. Phys. \textbf{72} (1993), 479--517.
+\bibitem{ms} N. Madras and G. Slade, \emph{The Self-Avoiding Walk},
+Birkh\"auser, Boston, 1993.
+\bibitem{sqrep} Y. Shmalo, \emph{The golden-mean bound for square
+replacements of $2$-degenerate quartic graphs}, Zenodo, 2026,
+doi:10.5281/zenodo.24985021.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: public snapshot,
+code and tests}, 2026. \texttt{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable
+memory for multi-agent mathematical research}, October 2026.
+\texttt{https://github.com/yspennstate/math-brain-public}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public
+software repository, 2026.
+\texttt{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\appendix
+\section{Coefficient calculation for Lemma~\ref{lem:cover}}\label{sec:coefficients}
+A polynomial is a dictionary from exponent triples to integer
+coefficients. In a product the exponents add and the coefficients
+multiply, with contributions to each exponent summed. The three
+coordinates of a linear form include zeros. The index $b$ in
+\texttt{bounds} is the central label $a$ of the lemma.
+The variable \texttt{D} denotes $D'$, and \texttt{arm(i)} is $D_i$.
+The names \texttt{Y} and \texttt{R} in the listing stand for
+the vertices $A$ and $B$. The output gives the row maxima
+in millionths by integer ceiling division.
+\begingroup
+\footnotesize
+\begin{verbatim}
+from itertools import permutations
+I = range(3)
+P = list(permutations(I,2))
+O,Y,R = (80,80,80),(60,60,120),(48,96,96)
+G = [(100000,89740,100000,89740,98143,98143),
+     (92637,92637,100000,89683,100000,89683),
+     (6660,10309,9081,5453,9469,6410)]
+L = {(0,2):(15,57,-49), (1,2):(15,57,100),
+     (2,0):(15,70,-65), (2,1):(15,70,100)}
+k = 24
+
+class Poly(dict):
+    def __add__(x,y):
+        if y==0: return x
+        z = Poly(x)
+        for m,c in y.items(): z[m] = z.get(m,0)+c
+        return z
+    __radd__ = __add__
+    def __sub__(x,y): return x+(-1)*y
+    def __mul__(x,y):
+        if type(y)==int: return Poly({m:c*y for m,c in x.items()})
+        z = Poly()
+        for (a,b,c),v in x.items():
+            for (i,j,l),u in y.items():
+                m = a+i,b+j,c+l
+                z[m] = z.get(m,0)+v*u
+        return z
+    __rmul__ = __mul__
+
+def linear(x,y,z):
+    return Poly({(1,0,0):x,(0,1,0):y,(0,0,1):z})
+
+def bounds():
+    a = [linear(*v) for v in zip(O,Y,R)]
+    s = sum(a)
+    g = {p:linear(1,1,1)*linear(100000,G[0][i],G[1][i])
+           +linear(0,G[2][i],0)*linear(0,0,1) for i,p in enumerate(P)}
+    def arm(i):
+        return a[i]*a[i]*(s*s+sum(a[t]*a[t] for t in I if t!=i))
+    Q = [11*s+9*v for v in a]
+    H = [18*a[i-1]*a[i-2]+s*(s-2*a[i]) for i in I]
+    for j,b in P:
+        f = 3-b-j
+        def N(i): return 4*a[b]*a[i]*Q[b]*Q[i]-H[3-b-i]*H[3-b-i]
+        D = 84*s*s*s*a[b]*Q[b]*N(j)*a[j]*a[f]*g[j,b]
+        l = linear(*L.get((j,b),(0,0,0)))
+        w = s-2*l
+        if (j,b) in L:
+            for i in (f,j):
+                Z = 25*s*s*(84*a[b]*(s-l)*H[f]-N(j)-N(i))
+                Z += 2016*a[b]*Q[b]*(arm(j)+arm(i))
+                if len(Z)!=28 or min(Z.values())<=0: raise ArithmeticError
+        if min(D.values())<=0 or len(D)!=105: raise ArithmeticError
+        def terms(i):
+            u = a[3-b-i]*g[b,i]
+            E,B = N(i)*N(j)*u,1764*s*s*a[b]*a[b]*H[f]*H[f]*u
+            return s*s*E-l*l*B,2*l*w*B,w*w*B
+        E,J,V = terms(j)
+        F,K,W = terms(f)
+        worst = 0
+        for n in D:
+            z = (4*k*k*D[n])**16*113**15
+            for m in range(k+1):
+                x = max(0,4*k*k*E[n]-4*k*m*J[n]+(1-4*m*m)*V[n])
+                y = max(0,4*k*k*F[n]-4*k*(k-m)*K[n]+(1-4*(k-m)**2)*W[n])
+                t = 184**15*(x**16+y**16)
+                worst = max(worst,(10**6*t+z-1)//z)
+        yield worst
+
+if __name__=='__main__':
+    print(list(bounds()))
+\end{verbatim}
+\endgroup
+
+\clearpage
+\section*{Table of symbols}
+\footnotesize
+\begin{tabular}{@{}p{.28\linewidth}p{.66\linewidth}@{}}
+$G,o,c_m,\mu,\phi,M,\Lambda$ & Graph, root, walk count, connective constant, golden mean, comparison target and gap bound\\
+$p_i,q_i,q_i^*,K$ & Conductance, weighted resistance, its target and the compact set of profiles\\
+$f_i,t_i,h_k$ & Outward difference, weighted deficit and weighted star entry\\
+$G_p,a,b,d,\bar a$ & Affine inverse energy, coefficient vector, deficit vector, test direction and coefficient mean in the fixed point proof\\
+$r,z,v,u_i,c'_i,E$ & Boundary parameter, charge coefficients, root and neighbour voltages, shunt and trial energy\\
+$P,L,H_t,H_t^0$ & Transition matrix, Laplacian, discounted resolvent and its diagonal\\
+$\mathcal E,\|\cdot\|_*^2,R$ & Energy, inverse energy form and wired resistance\\
+$e_{uv},D(\gamma),B$ & Oriented difference, path determinant and weighted incidence matrix\\
+$a,j,i,f$ & Central, incoming, exit and third labels in a row\\
+$\Pi,L_{ai},C_{ji},r_{aj}$ & Projection, projected length squared, weighted cross entry and row sum\\
+$T_{jai},S_m(M_0)$ & Third factor and scaled sum of sixteenth powers at target $M_0$\\
+$F,b,\rho,\mathbf1$ & Transfer map, positive vector, contraction bound and vector of ones\\
+$U_{ai},V_{jai},t_i,I_{ja}$ & Constant term, quadratic coefficient, share of the row sum and allowed interval\\
+$U,x,P,T$ & Uniform cubic target, symmetric parameter, power polynomial and upper quartic\\
+$e_k,y_h,u,v,w'$ & Terminal gain, leaf voltage and three comparison vectors\\
+$O,A,B$ & Vertices of the ordered conductance triangle\\
+$X,Y,Z,A_i,s$ & Homogeneous coordinates, scaled probabilities and their sum\\
+$Q_i,H_i,D_i$ & Scaled diagonal, star entry and terminal energy term\\
+$g_{ja},N_i,D,E_i,B_i$ & Sixteenth root of a vector entry, projected numerator, common denominator and two numerator terms\\
+$\epsilon,l,w,Z_i$ & Interval endpoint, scaled offset, scaled width and branch comparison polynomial\\
+$x_i,D',E'_i,J_i,V_i$ & Share parameter, scaled denominator and three quadratic numerator coefficients\\
+$k,m,\nu,C_{i,m}^*$ & Mesh size, mesh index, exponent triple and raised endpoint numerator\\
+$X,d,N,K,q,s$ & Quotient graph, degree, neighbours, unit Gram matrix, diagonal and off-diagonal entries\\
+$f,A_N,k,\mathcal E_1,l,u,H$ & Centred pair indicator, neighbourhood adjacency matrix and degree, unit energy, entry endpoints and eighth power of the projected factor\\
+$z,A,B,W_i,W(\gamma),R_d$ & Step weight, two crossing weights, individual weight, path product and weighted row bound\\
+$c_n^*,\eta,r,p_\eta,Z$ & Rooted walk count in the expansion, stopped lift, first crossing length, arc probability and sum of lift weights
+\end{tabular}
+\end{document}
