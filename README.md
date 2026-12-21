@@ -1,5 +1,7 @@
 # The minimum connective constant of an infinite cubic vertex-transitive graph
 
+Zenodo: [10.5281/zenodo.25291267](https://doi.org/10.5281/zenodo.25291267)
+
 Yitzchak Shmalo
 
 Every infinite connected simple cubic vertex-transitive graph has connective
