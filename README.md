@@ -12,7 +12,7 @@ constant greater than 184/113. This answers Question 1.1 of Grimmett and Li,
 
 ## Files
 
-- `minimum_connective_constant_cubic_vt.pdf`, `minimum_connective_constant_cubic_vt.tex`: the paper.
+- [`minimum_connective_constant_cubic_vt.pdf`](minimum_connective_constant_cubic_vt.pdf), `minimum_connective_constant_cubic_vt.tex`: the paper.
 - `check_cover.py`: computes the row maxima of the comparison in Lemma 3
   (the program printed in the appendix).
 - `check_cover_intervals.py`: proves the same inequalities on full intervals by
